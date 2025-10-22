@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro de Paciente</title>
+  <style>
+    :root {
+      --form-bg-color: #ffffff;
+      --button-bg-color: #1177dd;
+      --button-text-color: #fff;
+      --form-text-color: #333;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    form {
+      max-width: 720px;
+      margin: auto;
+      background: var(--form-bg-color);
+      padding: 24px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      color: var(--form-text-color);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: var(--form-text-color);
+    }
+
+    .g {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: var(--form-text-color);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .acciones {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: 1px solid #0b6bcb;
+      background: var(--button-bg-color);
+      color: var(--button-text-color);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    button:hover {
+      background: #0a5fb5;
+    }
+
+    button + button {
+      background: #eef3f9;
+      color: #0b6bcb;
+      border-color: #a7c7ef;
+    }
+
+    button + button:hover {
+      background: #dbe7f5;
+    }
+
+    /* Diseño responsivo para móviles */
+    @media (max-width: 600px) {
+      form {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .acciones {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form id="formulario" action="#" method="post" autocomplete="on">
+    <h1>Formulario de Registro de Paciente</h1>
+
+    <div class="g">
+      <label for="nombre">Nombre *</label>
+      <input id="nombre" name="nombre" type="text" required />
+    </div>
+
+    <div class="g">
+      <label for="apellido">Apellido *</label>
+      <input id="apellido" name="apellido" type="text" required />
+    </div>
+
+    <div class="g">
+      <label for="ocupacion">Ocupación</label>
+      <input id="ocupacion" name="ocupacion" type="text" />
+    </div>
+
+    <div class="g">
+      <label for="nacimiento">Fecha de nacimiento *</label>
+      <input id="nacimiento" name="nacimiento" type="date" required />
+    </div>
+
+    <div class="g">
+      <label for="sangre">Tipo de sangre *</label>
+      <select id="sangre" name="sangre" required>
+        <option value="">Seleccione…</option>
+        <option>O-</option>
+        <option>O+</option>
+        <option>A-</option>
+        <option>A+</option>
+        <option>B-</option>
+        <option>B+</option>
+        <option>AB-</option>
+        <option>AB+</option>
+      </select>
+    </div>
+
+    <div class="g">
+      <label for="peso">Peso (kg)</label>
+      <input
+        id="peso"
+        name="peso"
+        type="number"
+        min="0"
+        step="0.1"
+        placeholder="Ej.: 68.5"
+      />
+    </div>
+
+    <div class="acciones">
+      <button type="submit">Guardar</button>
+      <button type="reset">Limpiar</button>
+    </div>
+  </form>
+
+  <script>
+    let lastZoom = window.devicePixelRatio;
+
+    function getRandomPrimaryColor() {
+      // Generar un color aleatorio de los tres colores primarios: rojo, verde, azul
+      const random = Math.floor(Math.random() * 3);
+      let hue = 0;
+
+      if (random === 0) {
+        hue = Math.floor(Math.random() * 30); // Rojo (0 a 30 grados)
+      } else if (random === 1) {
+        hue = Math.floor(Math.random() * 60) + 90; // Verde (90 a 150 grados)
+      } else {
+        hue = Math.floor(Math.random() * 60) + 210; // Azul (210 a 270 grados)
+      }
+
+      return `hsl(${hue}, 80%, 60%)`; // Saturación al 80%, luminosidad al 60% para colores brillantes
+    }
+
+    function updateColors() {
+      const newFormColor = getRandomPrimaryColor();
+      const newButtonColor = getRandomPrimaryColor();
+      const newTextColor = getRandomPrimaryColor();
+
+      // Actualiza los colores del formulario, botones y texto
+      document.documentElement.style.setProperty('--form-bg-color', newFormColor);
+      document.documentElement.style.setProperty('--button-bg-color', newButtonColor);
+      document.documentElement.style.setProperty('--button-text-color', newTextColor);
+      document.documentElement.style.setProperty('--form-text-color', newTextColor);
+    }
+
+    window.addEventListener("resize", () => {
+      const currentZoom = window.devicePixelRatio;
+      if (currentZoom !== lastZoom) {
+        lastZoom = currentZoom;
+        updateColors(); // Cambia los colores cuando el zoom cambia
+      }
+    });
+  </script>
+</body>
+</html>
